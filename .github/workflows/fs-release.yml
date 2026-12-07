@@ -1,0 +1,24 @@
+name: FS - Release Windows (Assistenza remota Francesco Salvo)
+
+# Compila solo la versione Windows x64 e la pubblica come pre-release GitHub.
+# Avvio manuale: Actions > "FS - Release Windows" > Run workflow, indicando il tag (es. fs-1.5.4-1).
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag della release (es. fs-1.5.4-1)"
+        required: true
+        default: "fs-1.5.4-1"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    uses: ./.github/workflows/fs-windows-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag }}
+      publish-update-metadata: false
